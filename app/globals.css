@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/*
+  Tokens da marca. Tudo o que é cor, fonte e raio sai daqui.
+  A paleta padrão do Tailwind é removida de propósito: no site só existem
+  os quatro tokens da marca, branco/preto e a escala de cinzas neutros.
+*/
+@theme {
+  --color-*: initial;
+
+  --color-principal: #0b0c0f;
+  --color-destaque: #2259fa;
+  --color-fundo: #f2f3f5;
+  --color-texto: #16171a;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-neutral-50: oklch(98.5% 0 0);
+  --color-neutral-100: oklch(97% 0 0);
+  --color-neutral-200: oklch(92.2% 0 0);
+  --color-neutral-300: oklch(87% 0 0);
+  --color-neutral-400: oklch(70.8% 0 0);
+  --color-neutral-500: oklch(55.6% 0 0);
+  --color-neutral-600: oklch(43.9% 0 0);
+  --color-neutral-700: oklch(37.1% 0 0);
+  --color-neutral-800: oklch(26.9% 0 0);
+  --color-neutral-900: oklch(20.5% 0 0);
+  --color-neutral-950: oklch(14.5% 0 0);
+
+  --radius-botao: 999px;
+  --radius-cartao: 1.75rem;
+  --radius-campo: 0.75rem;
+  --radius-notebook: 1rem;
+  --radius-celular: 15% / 7.2%; /* proporcional: funciona em qualquer tamanho */
+  --radius-tela-celular: 12% / 5.6%;
+
+  --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-sans: var(--fonte-marca), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-fundo text-texto font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-destaque;
+  }
+
+  ::selection {
+    @apply bg-destaque text-white;
+  }
+
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* Animações de entrada (lib/animacoes.tsx), mesmo esquema do site da APAE.
+   Só escondem com JavaScript ativo, para nada sumir se ele falhar. */
+.js .animatedSide,
+.js .animatedElementLeft,
+.js .animatedElementRight,
+.js .animatedElementBottom {
+  opacity: 0;
+}
+.fromLeft {
+  transform: translateX(-80px);
+}
+.fromRight {
+  transform: translateX(80px);
+}
+.fromBottom {
+  transform: translateY(48px);
+}
+.js .revealed {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.8s var(--ease-suave);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .animatedSide,
+  .js .animatedElementLeft,
+  .js .animatedElementRight,
+  .js .animatedElementBottom {
+    opacity: 1;
+  }
+}
