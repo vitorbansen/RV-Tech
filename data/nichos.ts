@@ -19,6 +19,15 @@ export type GrupoDeRecursos = { titulo: string; recursos: Recurso[] };
 
 export type BlocoDeLista = { titulo: string; texto: string; itens: string[] };
 
+/** Demonstração publicada à parte, mostrada dentro da página. */
+export type Demo = {
+  url: string;
+  titulo: string;
+  texto: string;
+  /** Nome da demo, usado no título da janela e para leitores de tela. */
+  nome: string;
+};
+
 
 export type Nicho = {
   slug: string;
@@ -36,6 +45,10 @@ export type Nicho = {
   opcoes?: BlocoDeLista[];
   /** Destaque extra (ex.: cuidado com dados sensíveis na clínica). */
   cuidado?: BlocoDeLista;
+  /** Demonstração principal do sistema, logo depois do topo (opcional). */
+  demo?: Demo;
+  /** Demonstração secundária, no fim da página (ex.: site de apresentação). */
+  demoExtra?: Demo & { rotulo: string };
   telas: {
     notebook: Tela;
     celular: Tela;
@@ -169,6 +182,21 @@ export const nichos: Nicho[] = [
       ],
       detalhe: ["Tela de pedidos separados em colunas: novos, em preparo e entrega", "Pedidos separados por etapa."],
     }),
+    demo: {
+      url: "https://demo-delivery-rho.vercel.app/",
+      nome: "Demonstração do delivery para restaurantes",
+      titulo: "Faça um pedido de teste.",
+      texto:
+        "Monte a marmita, escolha os acompanhamentos e siga até o fim do pedido. É uma demonstração, com cardápio, preços e logo de exemplo.",
+    },
+    demoExtra: {
+      url: "https://demo-restaurante-brasa-nine.vercel.app/",
+      nome: "Brasa, site de demonstração de uma hamburgueria",
+      rotulo: "Site de apresentação",
+      titulo: "E o site da casa, se quiser ir além.",
+      texto:
+        "Um exemplo para uma hamburgueria: o cliente rola a página e vê o lanche se montar, camada por camada. Uma vitrine que já prepara o caminho para o pedido.",
+    },
     chamadaFinal: "Vamos colocar o delivery do seu restaurante no ar?",
   },
   {

@@ -3,6 +3,7 @@ import { Botao } from "@/components/Botao";
 import { ChamadaProposta } from "@/components/ChamadaProposta";
 import { ConjuntoTelas } from "@/components/ConjuntoTelas";
 import { Container } from "@/components/Container";
+import { DemoAoVivo } from "@/components/DemoAoVivo";
 import { MockupCelular } from "@/components/MockupCelular";
 import { MockupNotebook } from "@/components/MockupNotebook";
 import { Revelar } from "@/components/Revelar";
@@ -72,8 +73,8 @@ export default async function PaginaNicho({ params }: Props) {
               <Botao href={linkProposta} target="_blank" rel="noopener noreferrer">
                 Pedir proposta
               </Botao>
-              <Botao href="#telas" variante="secundario">
-                Ver as telas
+              <Botao href={nicho.demo ? "#demo" : "#telas"} variante="secundario">
+                {nicho.demo ? "Ver a demonstração" : "Ver as telas"}
               </Botao>
             </div>
           </Revelar>
@@ -82,6 +83,18 @@ export default async function PaginaNicho({ params }: Props) {
           </Revelar>
         </Container>
       </section>
+
+      {/* Demonstração ao vivo (quando houver) */}
+      {nicho.demo && (
+        <Secao id="demo" tom="escuro">
+          <Revelar>
+            <TituloSecao titulo={nicho.demo.titulo} texto={nicho.demo.texto} escuro />
+          </Revelar>
+          <Revelar className="mt-12 sm:mt-16" lado="baixo">
+            <DemoAoVivo demo={nicho.demo} />
+          </Revelar>
+        </Secao>
+      )}
 
       {/* Problema do dia a dia */}
       <Secao tom="branco">
@@ -180,6 +193,19 @@ export default async function PaginaNicho({ params }: Props) {
           </figure>
         </Revelar>
       </Secao>
+
+      {/* Demonstração secundária (quando houver) */}
+      {nicho.demoExtra && (
+        <Secao id="demo-site" className="border-t border-neutral-200">
+          <Revelar>
+            <p className="text-sm font-medium text-destaque">{nicho.demoExtra.rotulo}</p>
+            <TituloSecao className="mt-3" titulo={nicho.demoExtra.titulo} texto={nicho.demoExtra.texto} />
+          </Revelar>
+          <Revelar className="mt-12 sm:mt-16" lado="baixo">
+            <DemoAoVivo demo={nicho.demoExtra} escuro={false} />
+          </Revelar>
+        </Secao>
+      )}
 
       <ChamadaProposta titulo={nicho.chamadaFinal} segmento={nicho.nome} />
     </>

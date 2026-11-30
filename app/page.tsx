@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BlocoNicho } from "@/components/BlocoNicho";
-import { Botao, Seta } from "@/components/Botao";
-import { ConjuntoTelas } from "@/components/ConjuntoTelas";
+import { Seta } from "@/components/Botao";
+import { CartaoNicho } from "@/components/CartaoNicho";
 import { Container } from "@/components/Container";
 import { Etapas } from "@/components/Etapas";
 import { FormularioContato } from "@/components/FormularioContato";
@@ -15,73 +14,60 @@ import { criarMetadata } from "@/lib/seo";
 
 export const metadata = criarMetadata({
   titulo: `${empresa.nome} · ${empresa.frase}`,
-  descricao: `${empresa.frase} Agendamento, gestão, estoque, sites e robôs de automação para barbearias, imobiliárias, pet shops, clínicas e mercados. ${empresa.cidade}.`,
+  descricao: `${empresa.frase} Agendamento, gestão, estoque, sites e robôs de automação para barbearias, restaurantes, imobiliárias, pet shops, clínicas e mercados. ${empresa.cidade}.`,
   caminho: "/",
 });
 
-const telasInicio = {
-  notebook: {
-    src: "/telas/inicio-notebook.png",
-    alt: "Painel de gestão de um dos sistemas desenvolvidos, aberto no notebook",
-    legenda: "",
-  },
-  celular: {
-    src: "/telas/inicio-celular.png",
-    alt: "Agendamento online aberto no celular",
-    legenda: "",
-  },
-};
-
 export default function Inicio() {
+  const cartoes = [...segmentos, automacao];
+
   return (
     <>
-      {/* Topo */}
-      <section className="overflow-hidden pb-16 pt-14 sm:pb-24 sm:pt-24">
+      {/* Topo: escolha do segmento */}
+      <section id="nichos" className="pb-20 pt-12 sm:pb-28 sm:pt-20">
         <Container>
-          <Revelar className="mx-auto max-w-3xl text-center">
+          <Revelar className="max-w-2xl">
             <p className="text-base font-medium text-neutral-600">
               {empresa.nome} · {empresa.cidade}
             </p>
-            <h1 className="mt-4 text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.035em] text-balance sm:text-6xl lg:text-7xl">
-              {empresa.frase}
+            <h1 className="mt-3 text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.035em] text-balance sm:text-6xl">
+              Qual é o seu negócio?
             </h1>
-            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-neutral-600 text-pretty sm:text-xl">
-              Agenda online, gestão, controle de estoque e robôs que trabalham sozinhos. Feitos para o jeito que o seu negócio já
-              funciona.
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-neutral-600 text-pretty sm:text-xl">
+              Escolha o seu segmento e veja as telas do sistema feito para ele.
             </p>
-            <div className="mt-9 flex flex-wrap justify-center gap-3">
-              <Botao href={linkWhatsApp(mensagemProposta())} target="_blank" rel="noopener noreferrer">
-                Pedir proposta
-              </Botao>
-              <Botao href="#nichos" variante="secundario">
-                Ver soluções
-              </Botao>
-            </div>
           </Revelar>
-          <Revelar className="mx-auto mt-14 max-w-5xl sm:mt-20">
-            <ConjuntoTelas notebook={telasInicio.notebook} celular={telasInicio.celular} prioridade />
-          </Revelar>
+
+          <ul className="mt-10 grid grid-cols-2 gap-3 sm:mt-14 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+            {cartoes.map((n) => (
+              <li key={n.slug}>
+                <CartaoNicho nicho={n} />
+              </li>
+            ))}
+            <li>
+              <a
+                href={linkWhatsApp(mensagemProposta())}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex h-full min-h-48 flex-col justify-between rounded-[1.25rem] border border-dashed border-neutral-300 p-4 transition-colors duration-300 hover:border-texto sm:p-5"
+              >
+                <span className="text-lg font-semibold leading-snug tracking-[-0.015em] text-balance sm:text-xl">
+                  Não achou o seu?
+                </span>
+                <span>
+                  <span className="block text-sm leading-relaxed text-neutral-600">
+                    Conte como o seu negócio funciona e a gente monta do seu jeito.
+                  </span>
+                  <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-destaque">
+                    Chamar no WhatsApp
+                    <Seta className="transition-transform duration-300 group-hover:translate-x-0.5" />
+                  </span>
+                </span>
+              </a>
+            </li>
+          </ul>
         </Container>
       </section>
-
-      {/* Nichos */}
-      <Secao id="nichos" tom="branco">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-20">
-          <Revelar className="lg:sticky lg:top-28 lg:self-start">
-            <TituloSecao
-              titulo="Um sistema para cada tipo de negócio."
-              texto="Cada segmento tem a sua rotina. Por isso cada solução parte do dia a dia de quem vai usar."
-            />
-          </Revelar>
-          <ul className="divide-y divide-neutral-200 border-y border-neutral-200">
-            {segmentos.map((n, i) => (
-              <Revelar como="li" key={n.slug}>
-                <BlocoNicho nicho={n} />
-              </Revelar>
-            ))}
-          </ul>
-        </div>
-      </Secao>
 
       {/* Como funciona */}
       <Secao id="como-funciona">
