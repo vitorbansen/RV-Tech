@@ -49,6 +49,8 @@ export type Nicho = {
   demo?: Demo;
   /** Demonstração secundária, no fim da página (ex.: site de apresentação). */
   demoExtra?: Demo & { rotulo: string };
+  /** true quando as imagens de /public/telas/ já são as telas de verdade (sem isso, os cards mostram a tela em branco). */
+  telasProntas?: boolean;
   telas: {
     notebook: Tela;
     celular: Tela;
@@ -171,6 +173,7 @@ export const nichos: Nicho[] = [
         ],
       },
     ],
+    telasProntas: true,
     telas: telas("restaurante", {
       notebook: [
         "Painel do restaurante com o faturamento do dia, gráfico de vendas e pedidos em andamento",
