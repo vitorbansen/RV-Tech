@@ -7,6 +7,7 @@ import { MockupCelular } from "@/components/MockupCelular";
 import { MockupNotebook } from "@/components/MockupNotebook";
 import { Revelar } from "@/components/Revelar";
 import { Secao, TituloSecao } from "@/components/Secao";
+import { linkWhatsApp, mensagemProposta } from "@/data/empresa";
 import { buscarNicho, nichos, type BlocoDeLista } from "@/data/nichos";
 import { criarMetadata } from "@/lib/seo";
 
@@ -54,7 +55,7 @@ export default async function PaginaNicho({ params }: Props) {
   const nicho = buscarNicho((await params).nicho);
   if (!nicho) notFound();
 
-  const linkProposta = `/?segmento=${encodeURIComponent(nicho.nome)}#contato`;
+  const linkProposta = linkWhatsApp(mensagemProposta(nicho.nome));
 
   return (
     <>
@@ -68,7 +69,9 @@ export default async function PaginaNicho({ params }: Props) {
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-neutral-600 text-pretty sm:text-xl">{nicho.resumo}</p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Botao href={linkProposta}>Pedir proposta</Botao>
+              <Botao href={linkProposta} target="_blank" rel="noopener noreferrer">
+                Pedir proposta
+              </Botao>
               <Botao href="#telas" variante="secundario">
                 Ver as telas
               </Botao>

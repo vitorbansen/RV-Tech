@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState, type FormEvent } from "react";
-import { enviarContato, type DadosContato } from "@/lib/contato";
+import { linkContatoWhatsApp, type DadosContato } from "@/lib/contato";
 import { Botao } from "./Botao";
 
 type Campo = keyof DadosContato;
@@ -37,7 +37,8 @@ export function FormularioContato({ segmentos }: Props) {
   const id = useId();
   const [dados, setDados] = useState<DadosContato>(vazio);
   const [erros, setErros] = useState<Erros>({});
-  const [estado, setEstado] = useState<"livre" | "enviando" | "enviado" | "falha">("livre");
+  const [estado, setEstado] = useState<"livre" | "enviado">("livre");
+  const [linkEnviado, setLinkEnviado] = useState("");
 
   // Vindo de uma página de nicho (/?segmento=Barbearia#contato), já marca o segmento.
   useEffect(() => {
@@ -50,7 +51,7 @@ export function FormularioContato({ segmentos }: Props) {
     if (erros[campo]) setErros((e) => ({ ...e, [campo]: undefined }));
   }
 
-  async function enviar(e: FormEvent<HTMLFormElement>) {
+  function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const encontrados = validar(dados);
     setErros(encontrados);
@@ -59,26 +60,30 @@ export function FormularioContato({ segmentos }: Props) {
       document.getElementById(`${id}-${primeiro}`)?.focus();
       return;
     }
-    setEstado("enviando");
-    try {
-      await enviarContato(dados);
-      setEstado("enviado");
-      setDados(vazio);
-    } catch {
-      setEstado("falha");
-    }
+    // Abre o WhatsApp com a mensagem pronta. Se o navegador bloquear a nova aba, abre na mesma.
+    const link = linkContatoWhatsApp(dados);
+    const aba = window.open(link, "_blank", "noopener,noreferrer");
+    if (!aba) window.location.href = link;
+    setLinkEnviado(link);
+    setEstado("enviado");
+    setDados(vazio);
   }
 
   if (estado === "enviado") {
     return (
       <div role="status" className="rounded-cartao bg-white p-8 sm:p-10">
-        <h3 className="text-2xl font-semibold tracking-[-0.02em]">Mensagem enviada.</h3>
+        <h3 className="text-2xl font-semibold tracking-[-0.02em]">Agora é só enviar no WhatsApp.</h3>
         <p className="mt-3 leading-relaxed text-neutral-600">
-          Obrigado pelo contato. Vamos ler com atenção e responder pelo telefone informado.
+          Abrimos o WhatsApp com a sua mensagem pronta. Confirme o envio por lá e a gente responde em seguida.
         </p>
-        <Botao variante="texto" className="mt-6" onClick={() => setEstado("livre")}>
-          Enviar outra mensagem
-        </Botao>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Botao href={linkEnviado} target="_blank" rel="noopener noreferrer">
+            Abrir o WhatsApp de novo
+          </Botao>
+          <Botao variante="texto" onClick={() => setEstado("livre")}>
+            Escrever outra mensagem
+          </Botao>
+        </div>
       </div>
     );
   }
@@ -206,16 +211,10 @@ export function FormularioContato({ segmentos }: Props) {
           </a>
           .
         </p>
-        <Botao type="submit" disabled={estado === "enviando"} className="shrink-0">
-          {estado === "enviando" ? "Enviando..." : "Pedir proposta"}
+        <Botao type="submit" className="shrink-0">
+          Pedir proposta pelo WhatsApp
         </Botao>
       </div>
-
-      {estado === "falha" && (
-        <p role="alert" className="mt-4 text-sm text-texto">
-          Não foi possível enviar agora. Tente de novo ou fale com a gente pelo e-mail.
-        </p>
-      )}
     </form>
   );
 }

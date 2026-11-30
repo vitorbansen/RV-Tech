@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import { BotaoWhatsApp } from "@/components/BotaoWhatsApp";
 import { Cabecalho } from "@/components/Cabecalho";
 import { Rodape } from "@/components/Rodape";
 import { empresa } from "@/data/empresa";
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Rodape />
+        <BotaoWhatsApp />
       </body>
     </html>
   );

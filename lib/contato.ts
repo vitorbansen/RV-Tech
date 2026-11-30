@@ -1,3 +1,5 @@
+import { linkWhatsApp } from "@/data/empresa";
+
 export type DadosContato = {
   nome: string;
   empresa: string;
@@ -7,16 +9,19 @@ export type DadosContato = {
 };
 
 /**
- * Envio do formulário de contato.
- *
- * Por enquanto só simula o envio. Para ligar de verdade, troque o corpo desta
- * função por uma chamada ao serviço escolhido (rota em /app/api, serviço de
- * e-mail, planilha etc.). Se der erro, lance uma exceção: o formulário mostra
- * a mensagem de falha sozinho.
+ * Envio do formulário de contato: monta o link do WhatsApp da empresa com a
+ * mensagem já escrita a partir dos campos. A pessoa só confirma no WhatsApp.
  */
-export async function enviarContato(dados: DadosContato): Promise<void> {
-  await new Promise((resolver) => setTimeout(resolver, 600));
-  if (process.env.NODE_ENV === "development") {
-    console.info("[contato] dados que seriam enviados:", dados);
-  }
+export function linkContatoWhatsApp(d: DadosContato) {
+  const linhas = [
+    "Olá! Vim pelo site da RV Tech e quero pedir uma proposta.",
+    "",
+    `Nome: ${d.nome.trim()}`,
+    ...(d.empresa.trim() ? [`Empresa: ${d.empresa.trim()}`] : []),
+    `Segmento: ${d.segmento}`,
+    `Telefone: ${d.telefone}`,
+    "",
+    d.mensagem.trim(),
+  ];
+  return linkWhatsApp(linhas.join("\n"));
 }

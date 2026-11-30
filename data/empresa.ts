@@ -14,7 +14,9 @@ export const empresa = {
   ],
 
   email: "[e-mail corporativo]",
-  telefone: "[número corporativo]",
+  telefone: "(47) 3180-1803",
+  /** Número do WhatsApp com código do país e DDD, só dígitos. */
+  whatsapp: "554731801803",
   instagram: "[@instagram]",
   cnpj: "[CNPJ]",
 
@@ -27,6 +29,19 @@ export const empresa = {
 export function linkInstagram() {
   const usuario = empresa.instagram.replace(/^\[?@?/, "").replace(/\]$/, "");
   return `https://instagram.com/${usuario}`;
+}
+
+/** Link do WhatsApp da empresa, com uma mensagem já escrita (opcional). */
+export function linkWhatsApp(mensagem?: string) {
+  const base = `https://wa.me/${empresa.whatsapp}`;
+  return mensagem ? `${base}?text=${encodeURIComponent(mensagem)}` : base;
+}
+
+/** Mensagem pronta para o botão "Pedir proposta", com o segmento quando houver. */
+export function mensagemProposta(segmento?: string) {
+  return segmento
+    ? `Olá! Vi o site da RV Tech e quero pedir uma proposta para ${segmento.toLowerCase()}.`
+    : "Olá! Vi o site da RV Tech e quero pedir uma proposta.";
 }
 
 /** Link de telefone (só dígitos). */

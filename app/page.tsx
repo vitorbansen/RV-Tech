@@ -9,7 +9,7 @@ import { FormularioContato } from "@/components/FormularioContato";
 import { MockupNotebook } from "@/components/MockupNotebook";
 import { Revelar } from "@/components/Revelar";
 import { Secao, TituloSecao } from "@/components/Secao";
-import { empresa, linkInstagram, linkTelefone } from "@/data/empresa";
+import { empresa, linkInstagram, linkTelefone, linkWhatsApp, mensagemProposta } from "@/data/empresa";
 import { automacao, segmentos } from "@/data/nichos";
 import { criarMetadata } from "@/lib/seo";
 
@@ -50,7 +50,9 @@ export default function Inicio() {
               funciona.
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
-              <Botao href="#contato">Pedir proposta</Botao>
+              <Botao href={linkWhatsApp(mensagemProposta())} target="_blank" rel="noopener noreferrer">
+                Pedir proposta
+              </Botao>
               <Botao href="#nichos" variante="secundario">
                 Ver soluções
               </Botao>

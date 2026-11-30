@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
+import { linkWhatsApp, mensagemProposta } from "@/data/empresa";
 import { automacao, segmentos } from "@/data/nichos";
 import { Botao } from "./Botao";
 import { Container } from "./Container";
@@ -57,7 +58,7 @@ export function Cabecalho() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Botao href="/#contato" className="hidden !px-4 !py-2 text-sm sm:inline-flex">
+          <Botao href={linkWhatsApp(mensagemProposta())} target="_blank" rel="noopener noreferrer" className="hidden !px-4 !py-2 text-sm sm:inline-flex">
             Pedir proposta
           </Botao>
           <button
@@ -98,7 +99,7 @@ export function Cabecalho() {
               </li>
             </ul>
           </nav>
-          <Botao href="/#contato" className="mt-4 w-full" onClick={() => setAberto(false)}>
+          <Botao href={linkWhatsApp(mensagemProposta())} target="_blank" rel="noopener noreferrer" className="mt-4 w-full" onClick={() => setAberto(false)}>
             Pedir proposta
           </Botao>
         </Container>
